@@ -1,0 +1,60 @@
+@UserManagementAPI_HostAddress = http://localhost:5159
+
+### Missing token: should return 401 Unauthorized
+GET {{UserManagementAPI_HostAddress}}/users
+
+### Valid token: should return 200 OK
+GET {{UserManagementAPI_HostAddress}}/users
+Authorization: Bearer dev-token
+
+### Create a user with a valid token
+POST http://localhost:5159/users
+Authorization: Bearer dev-token
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Alice Johnson",
+  "email": "alice@example.com"
+}
+
+### Invalid input: should return 400 Bad Request
+POST {{UserManagementAPI_HostAddress}}/users
+Authorization: Bearer dev-token
+Content-Type: application/json
+
+{
+  "id": 2,
+  "name": "",
+  "email": "not-an-email"
+}
+
+### Duplicate ID: should return 409 Conflict
+POST {{UserManagementAPI_HostAddress}}/users
+Authorization: Bearer dev-token
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Duplicate User",
+  "email": "duplicate@example.com"
+}
+
+### Update a user
+PUT {{UserManagementAPI_HostAddress}}/users/1
+Authorization: Bearer dev-token
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Alice Updated",
+  "email": "alice.updated@example.com"
+}
+
+### Delete a user
+DELETE {{UserManagementAPI_HostAddress}}/users/1
+Authorization: Bearer dev-token
+
+### Missing user: should return 404 Not Found
+GET {{UserManagementAPI_HostAddress}}/users/999
+Authorization: Bearer dev-token
